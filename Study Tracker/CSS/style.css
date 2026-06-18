@@ -1,0 +1,326 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "DM Sans", sans-serif;
+}
+
+body {
+    background-color: black;
+    color: #fff;
+}
+
+/*------- Header Section ----------*/
+
+.header {
+    width: 85%;
+    margin-top: 2%;
+    margin-left: 7.5%;
+    border-radius: 30px;
+    background: rgba(236, 44, 159, 1);
+    height: auto;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+nav {
+    display: flex;
+    padding: 5px 6%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav>.logo {
+    width: 23%;
+    text-align: center;
+    padding: 8px 0;
+    background: rgb(238, 121, 121);
+    border-top: 2px solid green;
+    border-bottom: 2px solid yellow;
+    border-radius: 30px;
+}
+
+nav>.logo a {
+    color: #777;
+    text-decoration: none;
+    font-size: 12px;
+    font-style: oblique;
+}
+
+.nav-links {
+    flex: 1;
+    text-align: right;
+}
+
+.nav-links>ul li {
+    display: inline-block;
+    list-style: none;
+    padding: 8px 12px;
+    position: relative;
+}
+
+.nav-links>ul li::after {
+    content: '';
+    width: 0%;
+    height: 2px;
+    display: block;
+    margin: auto;
+    background: greenyellow;
+    transition: 1s;
+}
+
+.nav-links>ul li:hover::after {
+    width: 100%;
+}
+
+.nav-links>ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.add-lesson {
+    margin: 100px 0;
+}
+
+.add-lesson>h2 {
+    text-align: center;
+}
+
+.add-lesson>form {
+    width: 50%;
+    height: auto;
+    margin-left: 50%;
+    padding: 10px;
+    transform: translateX(-50%);
+    background: darkgreen;
+    display: flex;
+    flex-direction: column;
+    margin-top: 2%;
+    border: 2px solid orangered;
+    border-radius: 10px;
+    transition: 1s;
+}
+
+.add-lesson>form:hover {
+    box-shadow: 0 0 15px 0;
+}
+
+.add-lesson>form input {
+    padding: 12px 10px;
+    margin: 20px;
+    border: 2px solid blueviolet;
+    background: cyan;
+    border-radius: 10px;
+    outline: none;
+    transition: 1s;
+}
+
+.add-lesson>form input:hover {
+    border: 2px solid red;
+    background: lightcoral;
+}
+
+.add-lesson>form button {
+    width: 30%;
+    color: #fff;
+    font-size: 12px;
+    padding: 10px 20px;
+    margin: 20px 33%;
+    border: 2px solid mediumseagreen;
+    display: inline-block;
+    background: orangered;
+    position: relative;
+    border-radius: 5px;
+    transition: 1s;
+}
+
+.add-lesson>form button:hover {
+    border: 2px solid rgb(255, 255, 255);
+    background: yellow;
+}
+
+@media(max-width: 700px) {
+    .header {
+        align-items: left;
+    }
+
+    nav {
+        flex-direction: column;
+        padding: 5px 2%;
+    }
+
+    nav>.logo {
+        width: 80%;
+        padding: 4px 0;
+    }
+
+    .nav-links>ul li {
+        padding: 4px 28px;
+    }
+
+    .add-lesson {
+        margin-top: 50px;
+    }
+
+    .add-lesson>form {
+        width: 85%;
+    }
+
+    .add-lesson>form input,
+    .add-lesson>form textarea {
+        margin: 10px;
+    }
+
+    .add-lesson>form button {
+        width: 70%;
+        margin: 10px 16%;
+    }
+}
+
+/*------- Lesson Details Section ----------*/
+
+.added-lesson {
+    width: 85%;
+    margin: auto;
+    text-align: center;
+    padding-top: 30px;
+}
+
+.added-lesson>h2 {
+    margin-bottom: 5%;
+}
+
+.row {
+    display: flex;
+    height: 80vh;
+    margin: 0 20px;
+}
+
+.lessons1 {
+    flex-basis: 70%;
+    text-align: left;
+    background: #3e3535;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    overflow: scroll;
+    scrollbar-width: none;
+    padding: 2% 30px;
+}
+
+.lessons1>div {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    background-color: #a9d7b9;
+    transition: 1s;
+}
+
+.lessons1>div:hover {
+    box-shadow: 0 0 10px 0;
+}
+
+.lessons2 {
+    flex-basis: 30%;
+    text-align: left;
+    background: #a9d7b9;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    overflow: scroll;
+    scrollbar-width: none;
+}
+
+.lessons2>p {
+    color: #3e3535;
+    text-align: left;
+    margin: 20px;
+}
+
+.lessons2>div {
+    padding: 30px;
+}
+
+.lessons2>div h3 {
+    color: #3e3535;
+}
+
+.score {
+    background: #3e3535;
+}
+
+.score>strong span {
+    color: #a9d7b9;
+    transition: 1s;
+}
+
+.score>strong span:hover {
+    color: red;
+}
+
+.lessons1>div div {
+    align-content: center;
+}
+
+.lessons1>.completed {
+    background: yellow;
+}
+
+.lessons1>.completed h3,
+.lessons1>.completed p {
+    color: #3e3535;
+}
+
+.done {
+    background: transparent;    
+    color: green;
+    font-size: 30px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.delete {
+    background: transparent;
+    color: red;
+    font-size: 30px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.done:hover {
+    font-size: 35px;
+}
+
+.delete:hover {
+    font-size: 35px;
+}
+
+.done, .delete {
+    padding: 0 20px;
+}
+
+/*----- Footer Section --------*/
+
+.footer {
+    width: 80%;
+    margin: 50px auto;
+    text-align: center;
+}
+
+.footer h5 {
+    font-size: xx-large;
+    color: aqua;
+}
+
+.footer p {
+    font-style: italic;
+    color: beige;
+}

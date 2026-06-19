@@ -12,7 +12,7 @@
     --bgcolor: #FFF0F5;
     --secondarytext: #4A3E43;
     --accent: #FBCFE8;
-    --warning: #FB923C;
+    --warning: #FED7AA;
     --check: #ec4899;
     --lightcolar: #F29494;
 }
@@ -51,6 +51,7 @@ nav>.logo {
     border-top: 2px solid var(--accent);
     border-bottom: 2px solid var(--secondarytext);
     border-radius: 30px;
+    cursor: pointer;
 }
 
 nav>.logo a {
@@ -92,16 +93,17 @@ nav>.logo a {
     font-size: 12px;
 }
 
-input[type = "number"]::-webkit-inner-spin-button,
-input[type = "number"]::-webkit-outer-spin-button {
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
 
-input[type = "number"] {
+input[type="number"] {
     -moz-appearance: textfield;
     appearance: textfield;
 }
+
 .add-lesson {
     margin: 100px 0;
 }
@@ -218,8 +220,7 @@ input[type = "number"] {
 
 .added-lesson>h2 {
     margin-bottom: 5%;
-    color: var(--secondarytext);
-}
+    color: var(--secondarytext);}
 
 .row {
     display: flex;
@@ -238,7 +239,13 @@ input[type = "number"] {
     padding: 2% 30px;
 }
 
-.lessons1>div {
+.lessons1 > h4 {
+    background: var(--check);
+    padding: 10px;
+    border-left: 2px solid var(--secondarytext);
+    border-radius: 10px;
+}
+.lessons1>.lesson-data {
     display: flex;
     justify-content: space-between;
     padding: 10px;
@@ -305,7 +312,7 @@ input[type = "number"] {
 }
 
 .done {
-    background: transparent;    
+    background: transparent;
     color: var(--check);
     font-size: 30px;
     font-weight: 800;
@@ -332,7 +339,8 @@ input[type = "number"] {
     font-size: 35px;
 }
 
-.done, .delete {
+.done,
+.delete {
     padding: 0 20px;
 }
 

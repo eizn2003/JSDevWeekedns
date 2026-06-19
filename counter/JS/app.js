@@ -9,6 +9,23 @@ logo.addEventListener('click', (e) => {
     window.location.reload();
 })
 
+const themes = ["light", "charcoal", "cyber", "royal", "crimson"];
+let currentIndex = 0;
+
+const themeBtn = document.querySelector(".nav-buttons > nav a");
+
+themeBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    currentIndex++;
+    if(currentIndex >= themes.length) {
+        currentIndex = 0;
+    };
+    const nextTheme = themes[currentIndex];
+    document.documentElement.setAttribute("data-theme", nextTheme);
+    themeBtn.textContent = `Theme: ${nextTheme.toUpperCase()}`; 
+    localStorage.setItem("savedTheme", nextTheme); 
+});
+
 const clickCounterTitle = document.querySelector(".titles > .clickTitle");
 const timerTitle = document.querySelector(".titles > .timerTitle");
 
@@ -176,6 +193,14 @@ stopButton.addEventListener('click', () => {
         }
     }
 });
+
+const savedTheme = localStorage.getItem("savedTheme");
+
+if (savedTheme) {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    currentIndex = themes.indexOf(savedTheme);
+    themeBtn.textContent = `Theme: ${savedTheme.toUpperCase()}`;
+}
 
 
 

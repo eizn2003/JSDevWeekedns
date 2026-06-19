@@ -17,6 +17,46 @@
     --lightcolar: #F29494;
 }
 
+[data-theme = "platinum"] {
+    --textcolor: #ffffff;
+    --bgcolor: #F4F4F6;
+    --secondarytext: #2C3E50;
+    --accent: #DCDDE1;
+    --warning: #FDE047;
+    --check: #2563EB;
+    --lightcolar: #93C5FD; 
+}
+
+[data-theme = "coral"] {
+    --textcolor: #ffffff;
+    --bgcolor: #F29494;          
+    --secondarytext: #2C1A1A;    
+    --accent: #E57373;           
+    --warning: #FFE082;       
+    --check: #10B981;         
+    --lightcolar: #FFCDD2;  
+}
+
+[data-theme = "charcoal"] {
+        --textcolor: #121416; 
+    --bgcolor: #212529;        
+    --secondarytext: #ffffff;     
+    --accent: #36454F; 
+    --warning: #FDE047;   
+    --check: #10B981;   
+    --lightcolar: #4A5568;
+}
+
+[data-theme = "peach"] {
+    --textcolor: #ffffff;
+    --bgcolor: #FED7AA;
+    --secondarytext: #431407; 
+    --accent: #FDBA74;
+    --warning: #EA580C;
+    --check: #16A34A;
+    --lightcolar: #FFEDD5; 
+}
+
 body {
     background-color: var(--bgcolor);
     color: var(--secondarytext);
@@ -352,6 +392,7 @@ input[type="number"] {
 
 .done,
 .delete {
+    margin-top: 15px;
     padding: 0 20px;
 }
 

@@ -5,6 +5,24 @@ logo.addEventListener('click', (e) => {
     window.location.reload();
 });
 
+const themes = ["minimalist", "platinum", "coral", "charcoal", "peach"];
+let currentIndex = 0;
+
+const themeBtn = document.querySelector("#theme");
+
+themeBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    currentIndex++;
+    if (currentIndex >= themes.length) {
+        currentIndex = 0;
+    };
+    const nextTheme = themes[currentIndex];
+    document.documentElement.setAttribute("data-theme", nextTheme);
+    themeBtn.textContent = `Theme: ${nextTheme.toUpperCase()}`;
+    localStorage.setItem("savedTheme", nextTheme);
+});
+
+
 const courseForm = document.getElementById("form");
 const lesson = document.getElementById("lesson");
 const courseDescription = document.getElementById("description");
@@ -50,7 +68,7 @@ function addElements(parentConatiner, tagName, times, courseIndex) {
                 completedArray.push(finishedCourse);
                 coursesArray.splice(targetIndex, 1);
                 localStorage.setItem("completed-course", JSON.stringify(completedArray));
-                localStorage.setItem("active-course", JSON.stringify(coursesArray));                
+                localStorage.setItem("active-course", JSON.stringify(coursesArray));
                 displayAllCourses();
             });
         } else if ((i === 1) && (tagName === 'button')) {
@@ -62,14 +80,19 @@ function addElements(parentConatiner, tagName, times, courseIndex) {
                 const targetIndex = Number(newElement.dataset.index);
                 coursesArray.splice(targetIndex, 1);
                 localStorage.setItem("active-course", JSON.stringify(coursesArray));
-                displayAllCourses();
             });
+        } else if (tagName === 'span') {
+            newElement.classList.add(".cplt");
+            newElement.textContent = `${completedArray.length} / `;
+            newElement.textContent = `${coursesArray.length + completedArray.length}`;
         }
 
         parentConatiner.appendChild(newElement);
         i++;
+
     }
 }
+
 
 const mainContainer = document.querySelector(".lessons1 > .active");
 const doneCourses = document.querySelector(".lessons1 > .completed");
@@ -86,10 +109,14 @@ function displayAllCourses() {
         const detailsWrapper = createElements('div')
         const titleTag = createElements('h3');
         const descTag = createElements('p');
+        const daysTag = createElements('small');
 
+        daysTag.textContent = `⏱ Target: ${course.days} Days`;
+        daysTag.style.color = 'var(--secondarytext)';
         titleTag.textContent = course.lessonName;
         descTag.textContent = course.desc;
 
+        detailsWrapper.appendChild(daysTag);
         detailsWrapper.appendChild(titleTag);
         detailsWrapper.appendChild(descTag);
 
@@ -104,7 +131,7 @@ function displayAllCourses() {
         mainContainer.appendChild(courseCard);
     });
 
-    completedArray.forEach((course) => {        
+    completedArray.forEach((course) => {
         const courseCard = createElements('div');
         courseCard.classList.add('lesson-data');
 
@@ -125,6 +152,20 @@ function displayAllCourses() {
 }
 
 displayAllCourses();
+
+const score = document.querySelector(".score > strong");
+
+addElements(score, 'span', 2, null);
+
+const span = document.querySelector(".score > strong span");
+
+const savedTheme = localStorage.getItem("savedTheme");
+
+if (savedTheme) {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    currentIndex = themes.indexOf(savedTheme);
+    themeBtn.textContent = `Theme: ${savedTheme.toUpperCase()}`;
+};
 
 
 

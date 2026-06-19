@@ -239,13 +239,14 @@ input[type="number"] {
     padding: 2% 30px;
 }
 
-.lessons1 > h4 {
+.lessons1 > .active h4,
+.lessons1 > .completed h4 {
     background: var(--check);
     padding: 10px;
     border-left: 2px solid var(--secondarytext);
     border-radius: 10px;
 }
-.lessons1>.lesson-data {
+.lessons1> .active .lesson-data {
     display: flex;
     justify-content: space-between;
     padding: 10px;
@@ -255,7 +256,7 @@ input[type="number"] {
     transition: 1s;
 }
 
-.lessons1>div:hover {
+.lessons1 .lesson-data:hover {
     box-shadow: 0 0 10px 0;
 }
 
@@ -297,13 +298,23 @@ input[type="number"] {
     cursor: pointer;
 }
 
-.lessons1>div div {
-    align-content: center;
+.lessons1>.completed {
+    margin-top: 5%;
+    display: flex;
+    flex-direction: column;
+    background: transparent;    
 }
 
-.lessons1>.completed {
-    background: var(--bgcolor);
+.lessons1 .completed > div {
+    padding: 2% 30px;
+    margin-top: 10px;
+    background: var(--warning);   
+    border-radius: 10px; 
+} 
 
+.lessons1 .completed > div h3,
+.lessons1 .completed > div p {
+    color: var(--check);
 }
 
 .lessons1>.completed h3,

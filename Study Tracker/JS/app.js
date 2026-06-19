@@ -11,6 +11,7 @@ const courseDescription = document.getElementById("description");
 const maxDays = document.getElementById("days");
 
 let coursesArray = JSON.parse(localStorage.getItem("active-course")) || [];
+let completedArray = JSON.parse(localStorage.getItem("completed-course")) || [];
 
 courseForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -18,7 +19,6 @@ courseForm.addEventListener('submit', (e) => {
         lessonName: lesson.value,
         desc: courseDescription.value,
         days: maxDays.value,
-        isDone: false
     }
 
     coursesArray.push(courseObject);
@@ -34,31 +34,52 @@ function createElements(tagName) {
     return elements;
 }
 
-function addElements(parentConatiner, tagName, times) {
+function addElements(parentConatiner, tagName, times, courseIndex) {
     let i = 0;
-    while(i < times){
+    while (i < times) {
         let newElement = createElements(tagName)
 
-        if((i === 0) && (tagName === 'button')){
+        if ((i === 0) && (tagName === 'button')) {
             newElement.classList.add("done");
             newElement.textContent = "✔";
-        }else if((i === 1) && (tagName === 'button')) {
+
+            newElement.dataset.index = courseIndex;
+            newElement.addEventListener('click', () => {
+                const targetIndex = Number(newElement.dataset.index);
+                const finishedCourse = coursesArray[targetIndex];
+                completedArray.push(finishedCourse);
+                coursesArray.splice(targetIndex, 1);
+                localStorage.setItem("completed-course", JSON.stringify(completedArray));
+                localStorage.setItem("active-course", JSON.stringify(coursesArray));                
+                displayAllCourses();
+            });
+        } else if ((i === 1) && (tagName === 'button')) {
             newElement.classList.add("delete");
             newElement.textContent = "✘";
+
+            newElement.dataset.index = courseIndex;
+            newElement.addEventListener('click', () => {
+                const targetIndex = Number(newElement.dataset.index);
+                coursesArray.splice(targetIndex, 1);
+                localStorage.setItem("active-course", JSON.stringify(coursesArray));
+                displayAllCourses();
+            });
         }
 
         parentConatiner.appendChild(newElement);
         i++;
-    }   
+    }
 }
 
-const mainContainer = document.querySelector(".lessons1");
+const mainContainer = document.querySelector(".lessons1 > .active");
+const doneCourses = document.querySelector(".lessons1 > .completed");
 
 function displayAllCourses() {
-    mainContainer.innerHTML = '<h4>Active Courses</h4>'; 
+    mainContainer.innerHTML = '<h4>Active Courses</h4>';
+    doneCourses.innerHTML = '<h4>Completed Courses</h4>'
 
-    coursesArray.forEach((course) => {
-        
+    coursesArray.forEach((course, index) => {
+
         const courseCard = createElements('div');
         courseCard.classList.add('lesson-data');
 
@@ -73,19 +94,37 @@ function displayAllCourses() {
         detailsWrapper.appendChild(descTag);
 
         courseCard.appendChild(detailsWrapper);
-        
+
         const buttonWrapper = createElements('div');
         buttonWrapper.classList.add('buttons');
-        
-        addElements(buttonWrapper, 'button', 2);
-        courseCard.appendChild(buttonWrapper);    
+
+        addElements(buttonWrapper, 'button', 2, index);
+        courseCard.appendChild(buttonWrapper);
 
         mainContainer.appendChild(courseCard);
+    });
+
+    completedArray.forEach((course) => {        
+        const courseCard = createElements('div');
+        courseCard.classList.add('lesson-data');
+
+        const detailsWrapper = createElements('div');
+        const titleTag = createElements('h3');
+        const descTag = createElements('p');
+
+        titleTag.textContent = course.lessonName;
+        descTag.textContent = course.desc;
+
+        detailsWrapper.appendChild(titleTag);
+        detailsWrapper.appendChild(descTag);
+
+        courseCard.appendChild(detailsWrapper);
+
+        doneCourses.appendChild(courseCard);
     });
 }
 
 displayAllCourses();
-
 
 
 

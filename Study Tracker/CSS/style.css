@@ -8,12 +8,18 @@
 }
 
 :root {
-    --white: #fff;
+    --textcolor: #fff;
+    --bgcolor: #FFF0F5;
+    --secondarytext: #4A3E43;
+    --accent: #FBCFE8;
+    --warning: #FB923C;
+    --check: #ec4899;
+    --lightcolar: #F29494;
 }
 
 body {
-    background-color: black;
-    color: #fff;
+    background-color: var(--bgcolor);
+    color: var(--secondarytext);
 }
 
 /*------- Header Section ----------*/
@@ -23,7 +29,7 @@ body {
     margin-top: 2%;
     margin-left: 7.5%;
     border-radius: 30px;
-    background: rgba(236, 44, 159, 1);
+    background: var(--check);
     height: auto;
     align-items: center;
     justify-content: space-between;
@@ -41,14 +47,14 @@ nav>.logo {
     width: 23%;
     text-align: center;
     padding: 8px 0;
-    background: var(--white);
-    border-top: 2px solid green;
-    border-bottom: 2px solid yellow;
+    background: var(--textcolor);
+    border-top: 2px solid var(--accent);
+    border-bottom: 2px solid var(--secondarytext);
     border-radius: 30px;
 }
 
 nav>.logo a {
-    color: #777;
+    color: var(--secondarytext);
     text-decoration: none;
     font-size: 12px;
     font-style: oblique;
@@ -72,7 +78,7 @@ nav>.logo a {
     height: 2px;
     display: block;
     margin: auto;
-    background: greenyellow;
+    background: var(--secondarytext);
     transition: 1s;
 }
 
@@ -86,6 +92,16 @@ nav>.logo a {
     font-size: 12px;
 }
 
+input[type = "number"]::-webkit-inner-spin-button,
+input[type = "number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type = "number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
 .add-lesson {
     margin: 100px 0;
 }
@@ -100,11 +116,14 @@ nav>.logo a {
     margin-left: 50%;
     padding: 10px;
     transform: translateX(-50%);
-    background: darkgreen;
+    background: var(--accent);
     display: flex;
     flex-direction: column;
     margin-top: 2%;
-    border: 2px solid orangered;
+    border-top: 2px solid var(--check);
+    border-right: 2px solid var(--warning);
+    border-bottom: 2px solid var(--secondarytext);
+    border-left: 2px solid var(--textcolor);
     border-radius: 10px;
     transition: 1s;
 }
@@ -116,35 +135,37 @@ nav>.logo a {
 .add-lesson>form input {
     padding: 12px 10px;
     margin: 20px;
-    border: 2px solid blueviolet;
-    background: cyan;
+    border: 2px solid var(--bgcolor);
+    background: transparent;
     border-radius: 10px;
     outline: none;
     transition: 1s;
 }
 
 .add-lesson>form input:hover {
-    border: 2px solid red;
-    background: lightcoral;
+    border: 2px solid var(--secondarytext);
+    background: var(--lightcolar);
 }
 
 .add-lesson>form button {
     width: 30%;
-    color: #fff;
+    color: var(--secondarytext);
     font-size: 12px;
     padding: 10px 20px;
     margin: 20px 33%;
-    border: 2px solid mediumseagreen;
+    border-bottom: 2px solid var(--check);
+    border-left: 2px solid var(--warning);
+    border-top: 2px solid var(--secondarytext);
+    border-right: 2px solid var(--textcolor);
     display: inline-block;
-    background: orangered;
+    background: var(--bgcolor);
     position: relative;
     border-radius: 5px;
     transition: 1s;
 }
 
 .add-lesson>form button:hover {
-    border: 2px solid rgb(255, 255, 255);
-    background: yellow;
+    background: var(--lightcolar);
 }
 
 @media(max-width: 700px) {
@@ -189,6 +210,7 @@ nav>.logo a {
 
 .added-lesson {
     width: 85%;
+    color: var(--textcolor);
     margin: auto;
     text-align: center;
     padding-top: 30px;
@@ -196,6 +218,7 @@ nav>.logo a {
 
 .added-lesson>h2 {
     margin-bottom: 5%;
+    color: var(--secondarytext);
 }
 
 .row {
@@ -207,7 +230,7 @@ nav>.logo a {
 .lessons1 {
     flex-basis: 70%;
     text-align: left;
-    background: #3e3535;
+    background: var(--accent);
     border-top-left-radius: 10px;
     border-bottom-left-radius: 10px;
     overflow: scroll;
@@ -221,7 +244,7 @@ nav>.logo a {
     padding: 10px;
     margin: 10px 0;
     border-radius: 10px;
-    background-color: #a9d7b9;
+    background-color: var(--lightcolar);
     transition: 1s;
 }
 
@@ -232,7 +255,7 @@ nav>.logo a {
 .lessons2 {
     flex-basis: 30%;
     text-align: left;
-    background: #a9d7b9;
+    background: var(--check);
     border-top-right-radius: 10px;
     border-bottom-right-radius: 10px;
     overflow: scroll;
@@ -240,7 +263,7 @@ nav>.logo a {
 }
 
 .lessons2>p {
-    color: #3e3535;
+    color: var(--textcolor);
     text-align: left;
     margin: 20px;
 }
@@ -250,20 +273,21 @@ nav>.logo a {
 }
 
 .lessons2>div h3 {
-    color: #3e3535;
+    color: var(--accent);
 }
 
 .score {
-    background: #3e3535;
+    background: var(--accent);
 }
 
 .score>strong span {
-    color: #a9d7b9;
+    color: var(--secondarytext);
     transition: 1s;
 }
 
 .score>strong span:hover {
-    color: red;
+    color: var(--check);
+    cursor: pointer;
 }
 
 .lessons1>div div {
@@ -271,17 +295,18 @@ nav>.logo a {
 }
 
 .lessons1>.completed {
-    background: yellow;
+    background: var(--bgcolor);
+
 }
 
 .lessons1>.completed h3,
 .lessons1>.completed p {
-    color: #3e3535;
+    color: var(--lightcolar);
 }
 
 .done {
     background: transparent;    
-    color: green;
+    color: var(--check);
     font-size: 30px;
     font-weight: 800;
     border: none;
@@ -291,7 +316,7 @@ nav>.logo a {
 
 .delete {
     background: transparent;
-    color: red;
+    color: var(--warning);
     font-size: 30px;
     font-weight: 800;
     border: none;
@@ -321,10 +346,9 @@ nav>.logo a {
 
 .footer h5 {
     font-size: xx-large;
-    color: aqua;
+    color: var(--secondarytext);
 }
 
 .footer p {
-    font-style: italic;
-    color: beige;
+    color: var(--check);
 }

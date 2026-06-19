@@ -7,6 +7,10 @@
     font-family: "DM Sans", sans-serif;
 }
 
+:root {
+    --white: #fff;
+}
+
 body {
     background-color: black;
     color: #fff;
@@ -37,7 +41,7 @@ nav>.logo {
     width: 23%;
     text-align: center;
     padding: 8px 0;
-    background: rgb(238, 121, 121);
+    background: var(--white);
     border-top: 2px solid green;
     border-bottom: 2px solid yellow;
     border-radius: 30px;

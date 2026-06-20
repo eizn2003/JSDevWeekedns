@@ -17,44 +17,44 @@
     --lightcolar: #F29494;
 }
 
-[data-theme = "platinum"] {
+[data-theme="platinum"] {
     --textcolor: #ffffff;
     --bgcolor: #F4F4F6;
     --secondarytext: #2C3E50;
     --accent: #DCDDE1;
     --warning: #FDE047;
     --check: #2563EB;
-    --lightcolar: #93C5FD; 
+    --lightcolar: #93C5FD;
 }
 
-[data-theme = "coral"] {
+[data-theme="coral"] {
     --textcolor: #ffffff;
-    --bgcolor: #F29494;          
-    --secondarytext: #2C1A1A;    
-    --accent: #E57373;           
-    --warning: #FFE082;       
-    --check: #10B981;         
-    --lightcolar: #FFCDD2;  
+    --bgcolor: #F29494;
+    --secondarytext: #2C1A1A;
+    --accent: #E57373;
+    --warning: #FFE082;
+    --check: #10B981;
+    --lightcolar: #FFCDD2;
 }
 
-[data-theme = "charcoal"] {
-        --textcolor: #121416; 
-    --bgcolor: #212529;        
-    --secondarytext: #ffffff;     
-    --accent: #36454F; 
-    --warning: #FDE047;   
-    --check: #10B981;   
+[data-theme="charcoal"] {
+    --textcolor: #121416;
+    --bgcolor: #212529;
+    --secondarytext: #ffffff;
+    --accent: #36454F;
+    --warning: #FDE047;
+    --check: #10B981;
     --lightcolar: #4A5568;
 }
 
-[data-theme = "peach"] {
+[data-theme="peach"] {
     --textcolor: #d3b2b2;
     --bgcolor: #FED7AA;
-    --secondarytext: #431407; 
+    --secondarytext: #431407;
     --accent: #FDBA74;
     --warning: #EA580C;
     --check: #16A34A;
-    --lightcolar: #FFEDD5; 
+    --lightcolar: #FFEDD5;
 }
 
 body {
@@ -210,44 +210,6 @@ input[type="number"] {
     background: var(--lightcolar);
 }
 
-@media(max-width: 700px) {
-    .header {
-        align-items: left;
-    }
-
-    nav {
-        flex-direction: column;
-        padding: 5px 2%;
-    }
-
-    nav>.logo {
-        width: 80%;
-        padding: 4px 0;
-    }
-
-    .nav-links>ul li {
-        padding: 4px 28px;
-    }
-
-    .add-lesson {
-        margin-top: 50px;
-    }
-
-    .add-lesson>form {
-        width: 85%;
-    }
-
-    .add-lesson>form input,
-    .add-lesson>form textarea {
-        margin: 10px;
-    }
-
-    .add-lesson>form button {
-        width: 70%;
-        margin: 10px 16%;
-    }
-}
-
 /*------- Lesson Details Section ----------*/
 
 .added-lesson {
@@ -260,7 +222,8 @@ input[type="number"] {
 
 .added-lesson>h2 {
     margin-bottom: 5%;
-    color: var(--secondarytext);}
+    color: var(--secondarytext);
+}
 
 .row {
     display: flex;
@@ -279,23 +242,23 @@ input[type="number"] {
     padding: 2% 30px;
 }
 
-.lessons1 > .active h4,
-.lessons1 > .completed h4 {
+.lessons1>.active h4,
+.lessons1>.completed h4 {
     background: var(--check);
     padding: 10px;
     border-left: 2px solid var(--secondarytext);
     border-radius: 10px;
 }
 
-.lessons1 > .active h5,
-.lessons1 > .completed h5 {    
+.lessons1>.active h5,
+.lessons1>.completed h5 {
     background: var(--textcolor);
     padding: 30px;
     margin-top: 5%;
     border-radius: 10px;
 }
 
-.lessons1> .active .lesson-data {
+.lessons1>.active .lesson-data {
     display: flex;
     justify-content: space-between;
     padding: 10px;
@@ -351,18 +314,18 @@ input[type="number"] {
     margin-top: 5%;
     display: flex;
     flex-direction: column;
-    background: transparent;    
+    background: transparent;
 }
 
-.lessons1 .completed > div {
+.lessons1 .completed>div {
     padding: 2% 30px;
     margin-top: 10px;
-    background: var(--warning);   
-    border-radius: 10px; 
-} 
+    background: var(--warning);
+    border-radius: 10px;
+}
 
-.lessons1 .completed > div h3,
-.lessons1 .completed > div p {
+.lessons1 .completed>div h3,
+.lessons1 .completed>div p {
     color: var(--check);
 }
 
@@ -420,4 +383,107 @@ input[type="number"] {
 
 .footer p {
     color: var(--check);
+}
+
+@media(max-width: 700px) {
+    nav {
+        flex-direction: column;
+        padding: 5px 2%;
+    }
+
+    nav>.logo {
+        width: 80%;
+        padding: 4px 0;
+    }
+
+    .nav-links>ul li {
+        margin-top: 12px;
+        padding: 4px 10px;
+        background: var(--bgcolor);
+        border-radius: 30px;
+    }
+
+    .nav-links>ul li:hover::after {
+        width: 0%;
+    }
+
+    .nav-links>ul li a {
+        color: var(--secondarytext);
+    }
+
+    .add-lesson {
+        margin-top: 50px;
+    }
+
+    .add-lesson>form {
+        width: 85%;
+    }
+
+    .add-lesson>form input,
+    .add-lesson>form textarea {
+        margin: 10px;
+    }
+
+    .add-lesson>form button {
+        width: 70%;
+        margin: 10px 16%;
+    }
+
+    .added-lesson {
+        width: 95%;
+    }
+
+    .add-lesson {
+        margin: 50px 0;
+    }
+
+    .row {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .lessons1,
+    .lessons2 {
+        flex-basis: 100%;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        overflow: visible;
+    }
+
+    .lessons1>.active .lesson-data {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .lessons1>.active h4,
+    .lessons1>.completed h4 {
+        margin-top: 20px;
+    }
+
+    .lessons1>.active h4,
+    .lessons1>.completed h4,
+    .lessons1>.active h5,
+    .lessons1>.completed h5,
+    .lessons1>.completed h3,
+    .lessons1>.completed p,
+    .lessons1>.active h3,
+    .lessons1>.active p {
+        font-size: 13px;
+    }
+
+    .done {
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .delete {
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .done,
+    .delete {
+        margin-top: 15px;
+        padding: 0 10px;
+    }
 }

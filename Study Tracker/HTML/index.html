@@ -19,7 +19,7 @@
                 <ul>
                     <li><a href="#hero">Add Lesson</a></li>
                     <li><a href="#addedLesson">All Courses</a></li>
-                    <li><a id="theme" href="">Theme: LIGHT</a></li>
+                    <li><a id="theme" href="">Theme: ROSE</a></li>
                 </ul>
             </div>
         </nav>
@@ -27,8 +27,8 @@
     <section id="hero" class="add-lesson">
         <h2>ADD YOUR LESSON</h2>
         <form id="form">
-            <input id="lesson" type="text" placeholder="Enter Your Lesson Here">
-            <input id="description" type="text" placeholder="Describe Course">
+            <input id="lesson" type="text" placeholder="Enter Your Lesson Here" required>
+            <input id="description" type="text" placeholder="Describe Course" required>
             <input id="days" type="number" placeholder="Enter Maximum Days">
             <button type="submit">⟴Save Lesson</button>
         </form>
@@ -50,8 +50,9 @@
                 </div>
                 <div class="score">
                     <strong>                      
-                        
-                        
+                        <span class="cplted"></span>
+                        /
+                        <span class="total"></span>                        
                     </strong>
                 </div>
                 <p>Use sTRACKER to add lessons, set target days, and monitor your learning progress. Add a lesson using

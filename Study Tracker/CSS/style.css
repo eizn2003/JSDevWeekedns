@@ -48,7 +48,7 @@
 }
 
 [data-theme = "peach"] {
-    --textcolor: #ffffff;
+    --textcolor: #d3b2b2;
     --bgcolor: #FED7AA;
     --secondarytext: #431407; 
     --accent: #FDBA74;
@@ -286,6 +286,15 @@ input[type="number"] {
     border-left: 2px solid var(--secondarytext);
     border-radius: 10px;
 }
+
+.lessons1 > .active h5,
+.lessons1 > .completed h5 {    
+    background: var(--textcolor);
+    padding: 30px;
+    margin-top: 5%;
+    border-radius: 10px;
+}
+
 .lessons1> .active .lesson-data {
     display: flex;
     justify-content: space-between;

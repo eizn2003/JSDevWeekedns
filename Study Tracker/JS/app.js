@@ -5,7 +5,7 @@ logo.addEventListener('click', (e) => {
     window.location.reload();
 });
 
-const themes = ["minimalist", "platinum", "coral", "charcoal", "peach"];
+const themes = ["rose", "platinum", "coral", "charcoal", "peach"];
 let currentIndex = 0;
 
 const themeBtn = document.querySelector("#theme");
@@ -42,6 +42,7 @@ courseForm.addEventListener('submit', (e) => {
     coursesArray.push(courseObject);
 
     displayAllCourses();
+    displayScore();
 
     localStorage.setItem("active-course", JSON.stringify(coursesArray));
     courseForm.reset();
@@ -70,6 +71,7 @@ function addElements(parentConatiner, tagName, times, courseIndex) {
                 localStorage.setItem("completed-course", JSON.stringify(completedArray));
                 localStorage.setItem("active-course", JSON.stringify(coursesArray));
                 displayAllCourses();
+                displayScore();
             });
         } else if ((i === 1) && (tagName === 'button')) {
             newElement.classList.add("delete");
@@ -80,26 +82,21 @@ function addElements(parentConatiner, tagName, times, courseIndex) {
                 const targetIndex = Number(newElement.dataset.index);
                 coursesArray.splice(targetIndex, 1);
                 localStorage.setItem("active-course", JSON.stringify(coursesArray));
+                displayAllCourses();
+                displayScore();
             });
-        } else if (tagName === 'span') {
-            newElement.classList.add(".cplt");
-            newElement.textContent = `${completedArray.length} / `;
-            newElement.textContent = `${coursesArray.length + completedArray.length}`;
         }
-
         parentConatiner.appendChild(newElement);
         i++;
-
     }
 }
-
 
 const mainContainer = document.querySelector(".lessons1 > .active");
 const doneCourses = document.querySelector(".lessons1 > .completed");
 
 function displayAllCourses() {
     mainContainer.innerHTML = '<h4>Active Courses</h4>';
-    doneCourses.innerHTML = '<h4>Completed Courses</h4>'
+    doneCourses.innerHTML = '<h4>Completed Courses</h4>';
 
     coursesArray.forEach((course, index) => {
 
@@ -149,15 +146,35 @@ function displayAllCourses() {
 
         doneCourses.appendChild(courseCard);
     });
+
+    if (mainContainer.children.length === 1) {
+        const activeplaceHolder = createElements("h5");
+        activeplaceHolder.textContent = "You have No Active courses.";
+        activeplaceHolder.style.color = 'var(--secondarytext)';
+        mainContainer.appendChild(activeplaceHolder);
+    }
+
+    if (doneCourses.children.length === 1) {
+        const completedPlaceHolder = createElements("h5");
+        completedPlaceHolder.textContent = "You have Not Completed any courses yet!";
+        completedPlaceHolder.style.color = 'var(--secondarytext)';
+        doneCourses.appendChild(completedPlaceHolder);
+    }
 }
 
 displayAllCourses();
 
-const score = document.querySelector(".score > strong");
+const cpltedCourses = document.querySelector(".score > strong .cplted");
+const totalCourses = document.querySelector(".score > strong .total");
 
-addElements(score, 'span', 2, null);
+function displayScore() {
+    if (cpltedCourses && totalCourses) {
+        cpltedCourses.textContent = `${completedArray.length}`;
+        totalCourses.textContent = `${completedArray.length + coursesArray.length}`;
+    }
+}
 
-const span = document.querySelector(".score > strong span");
+displayScore();
 
 const savedTheme = localStorage.getItem("savedTheme");
 

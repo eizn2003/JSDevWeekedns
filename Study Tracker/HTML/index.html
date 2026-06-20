@@ -5,97 +5,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Erneste IZERE NEZA">
-    <link rel="stylesheet" href="/CSS/style.css">
-    <title>STracker -- Track your courses</title>
+    <link rel="stylesheet" href="/Study Tracker/CSS/style.css">
+    <title></title>
 </head>
 
 <body>
     <section class="header">
         <nav>
             <div class="logo">
-                <a href="index.html"><strong>🛤 STRACKER 🛤</strong></a>
+                <a href="index.html"><strong>sTRACKER</strong></a>
             </div>
             <div class="nav-links">
                 <ul>
-                    <li><a href="#hero">HOME</a></li>
-                    <li><a href="#hero">ABOUT US</a></li>
-                    <li><a href="#hero">CONTACT</a></li>
+                    <li><a href="#hero">Add Lesson</a></li>
+                    <li><a href="#addedLesson">All Courses</a></li>
+                    <li><a id="theme" href="">Theme: ROSE</a></li>
                 </ul>
             </div>
         </nav>
     </section>
-    <section class="add-lesson">
+    <section id="hero" class="add-lesson">
         <h2>ADD YOUR LESSON</h2>
-        <form>
-            <input type="text" placeholder="Enter Your Lesson Here">
-            <input type="text" placeholder="Describe Course">
-            <input type="number" placeholder="Enter Maximum Days">
+        <form id="form">
+            <input id="lesson" type="text" placeholder="Enter Your Lesson Here" required>
+            <input id="description" type="text" placeholder="Describe Course" required>
+            <input id="days" type="number" placeholder="Enter Maximum Days">
             <button type="submit">⟴Save Lesson</button>
         </form>
     </section>
-    <section class="added-lesson">
+    <section id="addedLesson" class="added-lesson">
         <h2>YOUR COURSES & DETAILS</h2>
         <div class="row">
             <div class="lessons1">
-                <div>
-                    <div>
-                        <h3>Mathematics</h3>
-                        <p>Advanced Mathematics</p>
-                    </div>
-                    <div class="buttons"> 
-                        <button class="done">✔</button>
-                        <button class="delete">✘</button>
-                    </div>
-                </div>
-                <div>
-                    <div>
-                        <h3>Biology</h3>
-                        <p>Biology for Beginners</p>
-                    </div>
-                    <div class="buttons">
-                        <button class="done">✔</button>
-                        <button class="delete">✘</button>
-                    </div>
-                </div>
-                <div>
-                    <div>
-                        <h3>Physics</h3>
-                        <p>Intermediate Physics Course</p>
-                    </div>
-                    <div class="buttons">
-                        <button class="done">✔</button>
-                        <button class="delete">✘</button>
-                    </div>
-                </div>
-                <div>
-                    <div>
-                        <h3>Economics</h3>
-                        <p>Economics for Africa</p>
-                    </div>
-                    <div class="buttons">
-                        <button class="done">✔</button>
-                        <button class="delete">✘</button>
-                    </div>
+                <div class="active">
+
                 </div>
                 <div class="completed">
-                    <div>
-                        <h3>English</h3>
-                        <p>Advanced English Course</p>
-                    </div>
-                    <div class="buttons">
-                        <button class="done">✔</button>
-                        <button class="delete">✘</button>
-                    </div>
-                </div>
-                <div class="completed">
-                    <div>
-                        <h3>Arts</h3>
-                        <p>Cultural vs Modern Arts</p>
-                    </div>
-                    <div>
-                        <button class="done">✔</button>
-                        <button class="delete">✘</button>
-                    </div>
+
                 </div>
             </div>
             <div class="lessons2">
@@ -103,23 +49,25 @@
                     <h3>Total Completed Lessons</h3>
                 </div>
                 <div class="score">
-                    <strong><span>0</span>/<span>4</span></strong>
+                    <strong>                      
+                        <span class="cplted"></span>
+                        /
+                        <span class="total"></span>                        
+                    </strong>
                 </div>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur eius alias assumenda, vitae
-                    deleniti provident? Est esse commodi exercitationem incidunt error impedit sapiente ex? Tempora ab
-                    eos numquam nostrum illo?
+                <p>Use sTRACKER to add lessons, set target days, and monitor your learning progress. Add a lesson using
+                    the form above, include a short description, and set how many days you want to complete it in.
                 </p>
-                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nostrum ullam nihil hic explicabo sed
-                    aliquid eius similique porro eum illum molestias molestiae deserunt totam voluptates deleniti
-                    minima, commodi voluptatibus cum.
+                <p>Completed lessons are counted automatically and shown in the summary. Toggle the theme, review
+                    pending lessons regularly, and keep sessions short and consistent to build momentum.
                 </p>
             </div>
         </div>
     </section>
     <section class="footer">
         <h5>Keep The Courage</h5>
-        <p>copyright: 🛤STRACKER 2026</p>
+        <p>sTRACKER 2026</p>
     </section>
 </body>
-<script src="/JS/app.js"></script>
+<script src="/Study Tracker/JS/app.js"></script>
 </html>

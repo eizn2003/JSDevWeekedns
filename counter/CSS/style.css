@@ -174,7 +174,6 @@
     text-align: center;
     width: 15%;
     margin-left: 36rem;
-
 }
 
 .counter-section>h4::after {
@@ -182,6 +181,10 @@
     display: block;
     background: var(--accent);
     height: 4px;
+}
+
+.counters>h4 {
+    display: none;
 }
 
 .stopwatch {
@@ -239,8 +242,9 @@
 .stop {
     border-radius: 30px;
     cursor: pointer;
-    text-align: center;
-    padding-top: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     transition: 0.5s ease-in-out;
 }
 
@@ -259,4 +263,88 @@
     text-align: center;
     padding: 20px;
     margin: 3px;
+}
+
+
+@media screen and (max-width: 768px) {
+    .navigation {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .counters>h4 {
+        display: block;
+        color: var(--white);
+        text-align: center;
+        width: 60%;
+        font-size: 14px;
+        margin: 1.5rem auto 0 auto;
+    }
+
+    .counters>h4::after {
+        content: '';
+        display: block;
+        background: var(--accent);
+        height: 4px;
+        margin-top: 4px;
+    }
+
+
+    .titles {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .titles>.clickTitle h4 {
+        margin: 1.5rem 0 0 0 !important;
+    }
+
+    .titles>.timerTitle {
+        display: none;
+    }
+
+    .counters {
+        flex-direction: column;
+        width: 90%;
+        margin: 20px auto !important;
+        gap: 15px;
+    }
+
+    .counters>.click-counter,
+    .counters>.time-counter {
+        flex-basis: 100%;
+    }
+
+    .counter-section>h4 {
+        width: 80% !important;
+        margin: 2rem auto 0 auto !important;
+    }
+
+    .stopwatch span h4 {
+        padding: 0 20px !important;
+        font-size: 24px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        width: 90%;
+        margin: 20px auto !important;
+        gap: 15px;
+    }
+
+    .buttons>.reset,
+    .buttons>.start,
+    .buttons>.stop {
+        flex-basis: 100%;
+        height: 60px;
+        padding-top: 20px;
+    }
+
+    .counter-section {
+        height: auto;
+        padding-bottom: 30px;
+    }
 }

@@ -22,7 +22,8 @@ themeBtn.addEventListener('click', (e) => {
     };
     const nextTheme = themes[currentIndex];
     document.documentElement.setAttribute("data-theme", nextTheme);
-    themeBtn.textContent = `Theme: ${nextTheme.toUpperCase()}`;    
+    themeBtn.textContent = `Theme: ${nextTheme.toUpperCase()}`; 
+    localStorage.setItem("savedTheme", nextTheme); 
 });
 
 const clickCounterTitle = document.querySelector(".titles > .clickTitle");
@@ -192,6 +193,14 @@ stopButton.addEventListener('click', () => {
         }
     }
 });
+
+const savedTheme = localStorage.getItem("savedTheme");
+
+if (savedTheme) {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    currentIndex = themes.indexOf(savedTheme);
+    themeBtn.textContent = `Theme: ${savedTheme.toUpperCase()}`;
+}
 
 
 

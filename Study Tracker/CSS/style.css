@@ -7,9 +7,59 @@
     font-family: "DM Sans", sans-serif;
 }
 
+:root {
+    --textcolor: #fff;
+    --bgcolor: #FFF0F5;
+    --secondarytext: #4A3E43;
+    --accent: #FBCFE8;
+    --warning: #FED7AA;
+    --check: #ec4899;
+    --lightcolar: #F29494;
+}
+
+[data-theme="platinum"] {
+    --textcolor: #ffffff;
+    --bgcolor: #F4F4F6;
+    --secondarytext: #2C3E50;
+    --accent: #DCDDE1;
+    --warning: #FDE047;
+    --check: #2563EB;
+    --lightcolar: #93C5FD;
+}
+
+[data-theme="coral"] {
+    --textcolor: #ffffff;
+    --bgcolor: #F29494;
+    --secondarytext: #2C1A1A;
+    --accent: #E57373;
+    --warning: #FFE082;
+    --check: #10B981;
+    --lightcolar: #FFCDD2;
+}
+
+[data-theme="charcoal"] {
+    --textcolor: #121416;
+    --bgcolor: #212529;
+    --secondarytext: #ffffff;
+    --accent: #36454F;
+    --warning: #FDE047;
+    --check: #10B981;
+    --lightcolar: #4A5568;
+}
+
+[data-theme="peach"] {
+    --textcolor: #d3b2b2;
+    --bgcolor: #FED7AA;
+    --secondarytext: #431407;
+    --accent: #FDBA74;
+    --warning: #EA580C;
+    --check: #16A34A;
+    --lightcolar: #FFEDD5;
+}
+
 body {
-    background-color: black;
-    color: #fff;
+    background-color: var(--bgcolor);
+    color: var(--secondarytext);
 }
 
 /*------- Header Section ----------*/
@@ -19,7 +69,7 @@ body {
     margin-top: 2%;
     margin-left: 7.5%;
     border-radius: 30px;
-    background: rgba(236, 44, 159, 1);
+    background: var(--check);
     height: auto;
     align-items: center;
     justify-content: space-between;
@@ -37,14 +87,15 @@ nav>.logo {
     width: 23%;
     text-align: center;
     padding: 8px 0;
-    background: rgb(238, 121, 121);
-    border-top: 2px solid green;
-    border-bottom: 2px solid yellow;
+    background: var(--textcolor);
+    border-top: 2px solid var(--accent);
+    border-bottom: 2px solid var(--secondarytext);
     border-radius: 30px;
+    cursor: pointer;
 }
 
 nav>.logo a {
-    color: #777;
+    color: var(--secondarytext);
     text-decoration: none;
     font-size: 12px;
     font-style: oblique;
@@ -68,7 +119,7 @@ nav>.logo a {
     height: 2px;
     display: block;
     margin: auto;
-    background: greenyellow;
+    background: var(--secondarytext);
     transition: 1s;
 }
 
@@ -80,6 +131,17 @@ nav>.logo a {
     color: #fff;
     text-decoration: none;
     font-size: 12px;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
 }
 
 .add-lesson {
@@ -96,11 +158,14 @@ nav>.logo a {
     margin-left: 50%;
     padding: 10px;
     transform: translateX(-50%);
-    background: darkgreen;
+    background: var(--accent);
     display: flex;
     flex-direction: column;
     margin-top: 2%;
-    border: 2px solid orangered;
+    border-top: 2px solid var(--check);
+    border-right: 2px solid var(--warning);
+    border-bottom: 2px solid var(--secondarytext);
+    border-left: 2px solid var(--textcolor);
     border-radius: 10px;
     transition: 1s;
 }
@@ -112,42 +177,215 @@ nav>.logo a {
 .add-lesson>form input {
     padding: 12px 10px;
     margin: 20px;
-    border: 2px solid blueviolet;
-    background: cyan;
+    border: 2px solid var(--bgcolor);
+    background: transparent;
     border-radius: 10px;
     outline: none;
     transition: 1s;
 }
 
 .add-lesson>form input:hover {
-    border: 2px solid red;
-    background: lightcoral;
+    border: 2px solid var(--secondarytext);
+    background: var(--lightcolar);
 }
 
 .add-lesson>form button {
     width: 30%;
-    color: #fff;
+    color: var(--secondarytext);
     font-size: 12px;
     padding: 10px 20px;
     margin: 20px 33%;
-    border: 2px solid mediumseagreen;
+    border-bottom: 2px solid var(--check);
+    border-left: 2px solid var(--warning);
+    border-top: 2px solid var(--secondarytext);
+    border-right: 2px solid var(--textcolor);
     display: inline-block;
-    background: orangered;
+    background: var(--bgcolor);
     position: relative;
     border-radius: 5px;
     transition: 1s;
 }
 
 .add-lesson>form button:hover {
-    border: 2px solid rgb(255, 255, 255);
-    background: yellow;
+    background: var(--lightcolar);
+}
+
+/*------- Lesson Details Section ----------*/
+
+.added-lesson {
+    width: 85%;
+    color: var(--textcolor);
+    margin: auto;
+    text-align: center;
+    padding-top: 30px;
+}
+
+.added-lesson>h2 {
+    margin-bottom: 5%;
+    color: var(--secondarytext);
+}
+
+.row {
+    display: flex;
+    height: 80vh;
+    margin: 0 20px;
+}
+
+.lessons1 {
+    flex-basis: 70%;
+    text-align: left;
+    background: var(--accent);
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    overflow: scroll;
+    scrollbar-width: none;
+    padding: 2% 30px;
+}
+
+.lessons1>.active h4,
+.lessons1>.completed h4 {
+    background: var(--check);
+    padding: 10px;
+    border-left: 2px solid var(--secondarytext);
+    border-radius: 10px;
+}
+
+.lessons1>.active h5,
+.lessons1>.completed h5 {
+    background: var(--textcolor);
+    padding: 30px;
+    margin-top: 5%;
+    border-radius: 10px;
+}
+
+.lessons1>.active .lesson-data {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    background-color: var(--lightcolar);
+    transition: 1s;
+}
+
+.lessons1 .lesson-data:hover {
+    box-shadow: 0 0 10px 0;
+}
+
+.lessons2 {
+    flex-basis: 30%;
+    text-align: left;
+    background: var(--check);
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    overflow: scroll;
+    scrollbar-width: none;
+}
+
+.lessons2>p {
+    color: var(--textcolor);
+    text-align: left;
+    margin: 20px;
+}
+
+.lessons2>div {
+    padding: 30px;
+}
+
+.lessons2>div h3 {
+    color: var(--accent);
+}
+
+.score {
+    background: var(--accent);
+}
+
+.score>strong span {
+    color: var(--secondarytext);
+    transition: 1s;
+}
+
+.score>strong span:hover {
+    color: var(--check);
+    cursor: pointer;
+}
+
+.lessons1>.completed {
+    margin-top: 5%;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+}
+
+.lessons1 .completed>div {
+    padding: 2% 30px;
+    margin-top: 10px;
+    background: var(--warning);
+    border-radius: 10px;
+}
+
+.lessons1 .completed>div h3,
+.lessons1 .completed>div p {
+    color: var(--check);
+}
+
+.lessons1>.completed h3,
+.lessons1>.completed p {
+    color: var(--lightcolar);
+}
+
+.done {
+    background: transparent;
+    color: var(--check);
+    font-size: 30px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.delete {
+    background: transparent;
+    color: var(--warning);
+    font-size: 30px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.done:hover {
+    font-size: 35px;
+}
+
+.delete:hover {
+    font-size: 35px;
+}
+
+.done,
+.delete {
+    margin-top: 15px;
+    padding: 0 20px;
+}
+
+/*----- Footer Section --------*/
+
+.footer {
+    width: 80%;
+    margin: 50px auto;
+    text-align: center;
+}
+
+.footer h5 {
+    font-size: xx-large;
+    color: var(--secondarytext);
+}
+
+.footer p {
+    color: var(--check);
 }
 
 @media(max-width: 700px) {
-    .header {
-        align-items: left;
-    }
-
     nav {
         flex-direction: column;
         padding: 5px 2%;
@@ -159,7 +397,18 @@ nav>.logo a {
     }
 
     .nav-links>ul li {
-        padding: 4px 28px;
+        margin-top: 12px;
+        padding: 4px 10px;
+        background: var(--bgcolor);
+        border-radius: 30px;
+    }
+
+    .nav-links>ul li:hover::after {
+        width: 0%;
+    }
+
+    .nav-links>ul li a {
+        color: var(--secondarytext);
     }
 
     .add-lesson {
@@ -179,148 +428,62 @@ nav>.logo a {
         width: 70%;
         margin: 10px 16%;
     }
-}
 
-/*------- Lesson Details Section ----------*/
+    .added-lesson {
+        width: 95%;
+    }
 
-.added-lesson {
-    width: 85%;
-    margin: auto;
-    text-align: center;
-    padding-top: 30px;
-}
+    .add-lesson {
+        margin: 50px 0;
+    }
 
-.added-lesson>h2 {
-    margin-bottom: 5%;
-}
+    .row {
+        flex-direction: column;
+        height: auto;
+    }
 
-.row {
-    display: flex;
-    height: 80vh;
-    margin: 0 20px;
-}
+    .lessons1,
+    .lessons2 {
+        flex-basis: 100%;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        overflow: visible;
+    }
 
-.lessons1 {
-    flex-basis: 70%;
-    text-align: left;
-    background: #3e3535;
-    border-top-left-radius: 10px;
-    border-bottom-left-radius: 10px;
-    overflow: scroll;
-    scrollbar-width: none;
-    padding: 2% 30px;
-}
+    .lessons1>.active .lesson-data {
+        flex-direction: column;
+        gap: 10px;
+    }
 
-.lessons1>div {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px;
-    margin: 10px 0;
-    border-radius: 10px;
-    background-color: #a9d7b9;
-    transition: 1s;
-}
+    .lessons1>.active h4,
+    .lessons1>.completed h4 {
+        margin-top: 20px;
+    }
 
-.lessons1>div:hover {
-    box-shadow: 0 0 10px 0;
-}
+    .lessons1>.active h4,
+    .lessons1>.completed h4,
+    .lessons1>.active h5,
+    .lessons1>.completed h5,
+    .lessons1>.completed h3,
+    .lessons1>.completed p,
+    .lessons1>.active h3,
+    .lessons1>.active p {
+        font-size: 13px;
+    }
 
-.lessons2 {
-    flex-basis: 30%;
-    text-align: left;
-    background: #a9d7b9;
-    border-top-right-radius: 10px;
-    border-bottom-right-radius: 10px;
-    overflow: scroll;
-    scrollbar-width: none;
-}
+    .done {
+        font-size: 20px;
+        font-weight: 800;
+    }
 
-.lessons2>p {
-    color: #3e3535;
-    text-align: left;
-    margin: 20px;
-}
+    .delete {
+        font-size: 20px;
+        font-weight: 800;
+    }
 
-.lessons2>div {
-    padding: 30px;
-}
-
-.lessons2>div h3 {
-    color: #3e3535;
-}
-
-.score {
-    background: #3e3535;
-}
-
-.score>strong span {
-    color: #a9d7b9;
-    transition: 1s;
-}
-
-.score>strong span:hover {
-    color: red;
-}
-
-.lessons1>div div {
-    align-content: center;
-}
-
-.lessons1>.completed {
-    background: yellow;
-}
-
-.lessons1>.completed h3,
-.lessons1>.completed p {
-    color: #3e3535;
-}
-
-.done {
-    background: transparent;    
-    color: green;
-    font-size: 30px;
-    font-weight: 800;
-    border: none;
-    cursor: pointer;
-    transition: 0.5s;
-}
-
-.delete {
-    background: transparent;
-    color: red;
-    font-size: 30px;
-    font-weight: 800;
-    border: none;
-    cursor: pointer;
-    transition: 0.5s;
-}
-
-.done:hover {
-    font-size: 35px;
-}
-
-.delete:hover {
-    font-size: 35px;
-}
-
-.done, .delete {
-    padding: 0 20px;
-}
-
-/*----- Footer Section --------*/
-
-.footer {
-    width: 80%;
-    margin: 50px auto;
-    text-align: center;
-}
-
-.footer h5 {
-    font-size: xx-large;
-    color: aqua;
-}
-
-.footer p {
-    font-style: italic;
-    color: beige;
+    .done,
+    .delete {
+        margin-top: 15px;
+        padding: 0 10px;
+    }
 }

@@ -63,10 +63,11 @@ function loadQuizData(image, correctAnswer, array) {
         
         buttonElement.addEventListener('click', () => {
             if (choice === correctAnswer) {
-                buttonElement.classList.add('.correct');
-                initGame();
+                buttonElement.classList.add("correct");
+                setTimeout(initGame, 500);
             } else {
-                buttonElement.classList.add(".wrong")
+                buttonElement.classList.add("wrong");
+                setTimeout(initGame, 500);
             }
         });
         

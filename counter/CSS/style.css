@@ -6,16 +6,61 @@
     box-sizing: border-box;
     font-family: "DM Sans", sans-serif;
     -webkit-user-select: none;
-    user-select: none; 
+    user-select: none;
 }
 
 *::selection {
     background: transparent;
 }
 
+:root {
+    --main-bg: #f8f9fa;
+    --white: #212529;
+    --black: #ffffff;
+    --accent: #ced4da;
+    --warning: #eab308;
+    --start: #2563eb;
+}
+
+[data-theme="charcoal"] {
+    --main-bg: #212529;
+    --white: #ffffff;
+    --black: #121416;
+    --accent: #36454F;
+    --warning: #FDE047;
+    --start: #10B981;
+}
+
+[data-theme="cyber"] {
+    --main-bg: #0b0e14;
+    --white: #00FF66;
+    --black: #1f2430;
+    --accent: #ffea00;
+    --warning: #ff4757;
+    --start: #00FF66;
+}
+
+[data-theme="royal"] {
+    --main-bg: #0c2461;
+    --white: #ffffff;
+    --black: #192a56;
+    --accent: #FFD700;
+    --warning: #EAB308;
+    --start: #2ECC71;
+}
+
+[data-theme="crimson"] {
+    --main-bg: #970909;
+    --white: #fff;
+    --black: #000;
+    --accent: #212529;
+    --warning: #FFD700;
+    --start: #22C55E;
+}
+
 .navigation {
-    background: #000;
-    color: #fff;
+    background: var(--black);
+    color: var(--white);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -28,7 +73,7 @@
 .nav-buttons>nav a {
     position: relative;
     text-decoration: none;
-    color: #fff;
+    color: var(--white);
     display: inline-block;
 }
 
@@ -38,7 +83,7 @@
     bottom: -5px;
     position: absolute;
     height: 3px;
-    background: #970909;
+    background: var(--main-bg);
     left: 50%;
     transform: translateX(-50%);
     transition: 1s ease-in-out;
@@ -50,8 +95,8 @@
 
 .counter-section {
     height: 74vh;
-    background-color: #970909;
-    border: 4px solid #000;
+    background-color: var(--main-bg);
+    border: 4px solid var(--black);
     margin: 0 0px;
     border-radius: 10px;
 }
@@ -63,19 +108,19 @@
 
 .titles>.clickTitle h4 {
     margin: 1.5rem 0 0 14rem;
-    color: #fff;
+    color: var(--white);
 }
 
 .titles>.timerTitle h4 {
     margin: 1.5rem 15rem 0 0;
-    color: #fff;
+    color: var(--white);
 }
 
 .titles>.clickTitle h4::after,
 .titles>.timerTitle h4::after {
     content: '';
     display: block;
-    background: #212529;
+    background: var(--accent);
     height: 4px;
 }
 
@@ -91,9 +136,9 @@
 .counters>.click-counter {
     flex-basis: 45%;
     height: 100px;
-    background: #fff;
+    background: var(--white);
     border-radius: 30px;
-    color: #000;
+    color: var(--black);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -102,9 +147,9 @@
 .counters>.time-counter {
     flex-basis: 45%;
     height: 100px;
-    background: #000;
+    background: var(--white);
     border-radius: 30px;
-    color: #fff;
+    color: var(--black);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -124,26 +169,29 @@
     font-size: 40px;
 }
 
-.counter-section > h4 {
-    color: #fff;
+.counter-section>h4 {
+    color: var(--white);
     text-align: center;
     width: 15%;
     margin-left: 36rem;
-
 }
 
 .counter-section>h4::after {
-    content: '';    
+    content: '';
     display: block;
-    background: #212529;
+    background: var(--accent);
     height: 4px;
+}
+
+.counters>h4 {
+    display: none;
 }
 
 .stopwatch {
     height: 100px;
     margin-top: 20px;
-    background: #212529;
-    color: #fff;
+    background: var(--accent);
+    color: var(--white);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -171,22 +219,22 @@
 .buttons>.reset {
     flex-basis: 31%;
     height: 50px;
-    background: #FFD700;
-    color: #fff;
+    background: var(--warning);
+    color: var(--white);
 }
 
 .buttons>.start {
     flex-basis: 31%;
     height: 50px;
-    background: #22C55E;
-    color: #fff;
+    background: var(--start);
+    color: #1f2430;
 }
 
 .buttons>.stop {
     flex-basis: 31%;
     height: 50px;
-    background: #FFD700;
-    color: #fff;
+    background: var(--warning);
+    color: var(--white);
 }
 
 .reset,
@@ -194,8 +242,9 @@
 .stop {
     border-radius: 30px;
     cursor: pointer;
-    text-align: center;
-    padding-top: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     transition: 0.5s ease-in-out;
 }
 
@@ -207,11 +256,95 @@
 
 .footer {
     height: 14vh;
-    background: #000;
-    border: 2px solid #970909;
+    background: var(--black);
+    border: 2px solid var(--main-bg);
     border-radius: 10px;
-    color: #fff;
+    color: var(--white);
     text-align: center;
     padding: 20px;
     margin: 3px;
+}
+
+
+@media screen and (max-width: 768px) {
+    .navigation {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .counters>h4 {
+        display: block;
+        color: var(--white);
+        text-align: center;
+        width: 60%;
+        font-size: 14px;
+        margin: 1.5rem auto 0 auto;
+    }
+
+    .counters>h4::after {
+        content: '';
+        display: block;
+        background: var(--accent);
+        height: 4px;
+        margin-top: 4px;
+    }
+
+
+    .titles {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .titles>.clickTitle h4 {
+        margin: 1.5rem 0 0 0 !important;
+    }
+
+    .titles>.timerTitle {
+        display: none;
+    }
+
+    .counters {
+        flex-direction: column;
+        width: 90%;
+        margin: 20px auto !important;
+        gap: 15px;
+    }
+
+    .counters>.click-counter,
+    .counters>.time-counter {
+        flex-basis: 100%;
+    }
+
+    .counter-section>h4 {
+        width: 80% !important;
+        margin: 2rem auto 0 auto !important;
+    }
+
+    .stopwatch span h4 {
+        padding: 0 20px !important;
+        font-size: 24px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        width: 90%;
+        margin: 20px auto !important;
+        gap: 15px;
+    }
+
+    .buttons>.reset,
+    .buttons>.start,
+    .buttons>.stop {
+        flex-basis: 100%;
+        height: 60px;
+        padding-top: 20px;
+    }
+
+    .counter-section {
+        height: auto;
+        padding-bottom: 30px;
+    }
 }

@@ -1,5 +1,21 @@
 document.title = "Pokemon Quiz Game";
 
+const themes = ["brand", "dark-pokemon", "gameboy-retro", "master-ball", "charizard-fire"];
+let currentIndex = 0;
+
+const themeBtn = document.querySelector(".theme-toggle > button");
+
+themeBtn.addEventListener('click', (e) => {
+    currentIndex++;
+    if (currentIndex >= themes.length) {
+        currentIndex = 0;
+    };
+    const nextTheme = themes[currentIndex];
+    document.documentElement.setAttribute("data-theme", nextTheme);
+    themeBtn.textContent = `Theme: ${nextTheme.toUpperCase()}`;
+    localStorage.setItem("savedTheme", nextTheme);
+});
+
 const pokemons = [
     "Pikachu", "Bulbasaur", "Charmander", "Squirtle", "Eevee",
     "Gengar", "Mewtwo", "Snorlax", "Jigglypuff", "Lucario",
@@ -90,3 +106,11 @@ async function initGame() {
 }
 
 initGame();
+
+const savedTheme = localStorage.getItem("savedTheme");
+
+if (savedTheme) {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    currentIndex = themes.indexOf(savedTheme);
+    themeBtn.textContent = `Theme: ${savedTheme.toUpperCase()}`;
+};
